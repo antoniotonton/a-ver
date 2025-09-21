@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Lengua 6º Primaria - Actividades Gamificadas</title>
+<style>
+body { font-family: 'Comic Sans MS', Arial, sans-serif; padding: 20px; background: #f0f8ff; }
+h1 { color: #2c3e50; text-align:center; }
+.tab-btn { margin: 5px; padding: 10px 15px; background: #3498db; color: white; border: none; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+.tab-btn:hover { background: #2980b9; }
+.tab-btn.active { background: #2c3e50; }
+.tab { display: none; padding: 20px; margin-top: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); background: #fff; }
+.feedback { margin-top: 5px; font-weight: bold; font-size: 1.1em; }
+.score { font-size: 1.2em; font-weight: bold; margin-bottom: 15px; text-align: right; }
+button.answer-btn { margin: 5px; padding: 8px 12px; border-radius: 5px; border: none; cursor: pointer; transition: 0.2s; }
+button.answer-btn:hover { opacity: 0.8; }
+.correct { background-color: #2ecc71; color: white; }
+.wrong { background-color: #e74c3c; color: white; }
+</style>
+</head>
+<body>
+<h1>Lengua 6º Primaria - Actividades Gamificadas 🎓✨</h1>
+
+<!-- Puntuación -->
+<div class="score">Puntuación: <span id="score">0</span> 🎯</div>
+
+<!-- Botones de navegación -->
+<div style="text-align:center;">
+  <button class="tab-btn active" onclick="openTab('sinAnt')">Sinónimos y Antónimos</button>
+  <button class="tab-btn" onclick="openTab('tipos')">Tipos de Palabras</button>
+  <button class="tab-btn" onclick="openTab('mayus')">Uso de Mayúsculas</button>
+  <button class="tab-btn" onclick="openTab('varInvar')">Variables e Invariables</button>
+  <button class="tab-btn" onclick="openTab('lexema')">Lexema y Morfemas</button>
+</div>
+
+<!-- 1️⃣ Sinónimos y Antónimos -->
+<div id="sinAnt" class="tab" style="display:block; background:#f0f8ff;">
+  <h2>Sinónimos y Antónimos</h2>
+  <p>Selecciona si las palabras son <strong>sinónimos</strong> o <strong>antónimos</strong>:</p>
+  <div>
+    <p>1. Feliz - Contento</p>
+    <button class="answer-btn" onclick="checkAnswer('sinAnt',1,'sin',this)">Sinónimos</button>
+    <button class="answer-btn" onclick="checkAnswer('sinAnt',1,'ant',this)">Antónimos</button>
+    <div id="sinAnt-feedback1" class="feedback"></div>
+  </div>
+  <div>
+    <p>2. Grande - Pequeño</p>
+    <button class="answer-btn" onclick="checkAnswer('sinAnt',2,'sin',this)">Sinónimos</button>
+    <button class="answer-btn" onclick="checkAnswer('sinAnt',2,'ant',this)">Antónimos</button>
+    <div id="sinAnt-feedback2" class="feedback"></div>
+  </div>
+  <div>
+    <p>3. Rápido - Veloz</p>
+    <button class="answer-btn" onclick="checkAnswer('sinAnt',3,'sin',this)">Sinónimos</button>
+    <button class="answer-btn" onclick="checkAnswer('sinAnt',3,'ant',this)">Antónimos</button>
+    <div id="sinAnt-feedback3" class="feedback"></div>
+  </div>
+</div>
+
+<!-- 2️⃣ Tipos de palabras -->
+<div id="tipos" class="tab" style="background:#fffaf0;">
+  <h2>Tipos de Palabras</h2>
+  <p>Elige el tipo de palabra correcta:</p>
+  <div>
+    <p>1. <strong>Niño</strong> es un:</p>
+    <button class="answer-btn" onclick="checkAnswer('tipos',1,'sust',this)">Sustantivo</button>
+    <button class="answer-btn" onclick="checkAnswer('tipos',1,'adj',this)">Adjetivo</button>
+    <div id="tipos-feedback1" class="feedback"></div>
+  </div>
+  <div>
+    <p>2. <strong>Rápido</strong> es un:</p>
+    <button class="answer-btn" onclick="checkAnswer('tipos',2,'adj',this)">Adjetivo</button>
+    <button class="answer-btn" onclick="checkAnswer('tipos',2,'verb',this)">Verbo</button>
+    <div id="tipos-feedback2" class="feedback"></div>
+  </div>
+  <div>
+    <p>3. <strong>Corre</strong> es un:</p>
+    <button class="answer-btn" onclick="checkAnswer('tipos',3,'verb',this)">Verbo</button>
+    <button class="answer-btn" onclick="checkAnswer('tipos',3,'adv',this)">Adverbio</button>
+    <div id="tipos-feedback3" class="feedback"></div>
+  </div>
+</div>
+
+<!-- 3️⃣ Uso de mayúsculas -->
+<div id="mayus" class="tab" style="background:#f5f5dc;">
+  <h2>Uso de Mayúsculas</h2>
+  <p>Selecciona la opción correcta:</p>
+  <div>
+    <p>1. ¿Cuál es correcta?</p>
+    <button class="answer-btn" onclick="checkAnswer('mayus',1,'a',this)">a) El lunes fuimos a Madrid.</button>
+    <button class="answer-btn" onclick="checkAnswer('mayus',1,'b',this)">b) el lunes Fuimos a madrid.</button>
+    <div id="mayus-feedback1" class="feedback"></div>
+  </div>
+  <div>
+    <p>2. ¿Cuál es correcta?</p>
+    <button class="answer-btn" onclick="checkAnswer('mayus',2,'a',this)">a) Me gusta el chocolate.</button>
+    <button class="answer-btn" onclick="checkAnswer('mayus',2,'b',this)">b) Me gusta El Chocolate.</button>
+    <div id="mayus-feedback2" class="feedback"></div>
+  </div>
+</div>
+
+<!-- 4️⃣ Palabras variables e invariables -->
+<div id="varInvar" class="tab" style="background:#e6ffe6;">
+  <h2>Palabras Variables e Invariables</h2>
+  <p>Indica si la palabra es variable o invariable:</p>
+  <div>
+    <p>1. <strong>Casa</strong></p>
+    <button class="answer-btn" onclick="checkAnswer('varInvar',1,'var',this)">Variable</button>
+    <button class="answer-btn" onclick="checkAnswer('varInvar',1,'invar',this)">Invariable</button>
+    <div id="varInvar-feedback1" class="feedback"></div>
+  </div>
+  <div>
+    <p>2. <strong>Rápidamente</strong></p>
+    <button class="answer-btn" onclick="checkAnswer('varInvar',2,'var',this)">Variable</button>
+    <button class="answer-btn" onclick="checkAnswer('varInvar',2,'invar',this)">Invariable</button>
+    <div id="varInvar-feedback2" class="feedback"></div>
+  </div>
+  <div>
+    <p>3. <strong>y</strong></p>
+    <button class="answer-btn" onclick="checkAnswer('varInvar',3,'var',this)">Variable</button>
+    <button class="answer-btn" onclick="checkAnswer('varInvar',3,'invar',this)">Invariable</button>
+    <div id="varInvar-feedback3" class="feedback"></div>
+  </div>
+</div>
+
+<!-- 5️⃣ Lexema y Morfemas -->
+<div id="lexema" class="tab" style="background:#ffe6f2;">
+  <h2>Lexema y Morfemas</h2>
+  <p>Identifica el lexema, morfema flexivo o derivativo:</p>
+  <div>
+    <p>1. En la palabra <strong>niñez</strong>, ¿qué es el morfema derivativo?</p>
+    <button class="answer-btn" onclick="checkAnswer('lexema',1,'ez',this)">-ez</button>
+    <button class="answer-btn" onclick="checkAnswer('lexema',1,'niñ',this)">niñ-</button>
+    <div id="lexema-feedback1" class="feedback"></div>
+  </div>
+  <div>
+    <p>2. En la palabra <strong>caminamos</strong>, ¿cuál es el morfema flexivo?</p>
+    <button class="answer-btn" onclick="checkAnswer('lexema',2,'amos',this)">-amos</button>
+    <button class="answer-btn" onclick="checkAnswer('lexema',2,'camin',this)">camin-</button>
+    <div id="lexema-feedback2" class="feedback"></div>
+  </div>
+  <div>
+    <p>3. En la palabra <strong>amistad</strong>, ¿cuál es el lexema?</p>
+    <button class="answer-btn" onclick="checkAnswer('lexema',3,'amist',this)">amist-</button>
+    <button class="answer-btn" onclick="checkAnswer('lexema',3,'ad',this)">-ad</button>
+    <div id="lexema-feedback3" class="feedback"></div>
+  </div>
+</div>
+
+<script>
+let score = 0;
+
+// Navegación de pestañas
+function openTab(tabId) {
+  const tabs = document.querySelectorAll('.tab');
+  const btns = document.querySelectorAll('.tab-btn');
+  tabs.forEach(tab => tab.style.display='none');
+  btns.forEach(btn => btn.classList.remove('active'));
+  document.getElementById(tabId).style.display='block';
+  event.currentTarget.classList.add('active');
+}
+
+// Comprobar respuesta y actualizar puntuación
+function checkAnswer(tab, question, answer, btn) {
+  const correctAnswers = {
+    sinAnt: {1:'sin', 2:'ant', 3:'sin'},
+    tipos: {1:'sust', 2:'adj', 3:'verb'},
+    mayus: {1:'a', 2:'a'},
+    varInvar: {1:'var', 2:'invar', 3:'invar'},
+    lexema: {1:'ez', 2:'amos', 3:'amist'}
+  };
+  const feedback = document.getElementById(tab+'-feedback'+question);
+  
+  // Desactivar botones de la pregunta
+  const btns = btn.parentElement.querySelectorAll('.answer-btn');
+  btns.forEach(b => b.disabled = true);
+
+  if(correctAnswers[tab][question] === answer){
+    feedback.textContent = "✅ ¡Correcto! 🎉";
+    feedback.style.color = "#2ecc71";
+    btn.classList.add('correct');
+    score += 10;
+  } else {
+    feedback.textContent = "❌ Incorrecto, intenta otra vez.";
+    feedback.style.color = "#e74c3c";
+    btn.classList.add('wrong');
+    score -= 5;
+  }
+  document.getElementById('score').textContent = score;
+}
+</script>
+</body>
+</html>
